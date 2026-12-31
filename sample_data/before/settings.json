@@ -1,0 +1,2 @@
+{"delivery": {"free_over": 50, "days": 3}, "pay_with": ["card", "invoice"],
+ "stores": [{"name": "North", "opens": "09:00"}, {"name": "South", "opens": "10:00"}]}

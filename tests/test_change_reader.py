@@ -1,11 +1,16 @@
+import contextlib
+import io
+import tempfile
 import unittest
 from pathlib import Path
 
-from change_reader.__main__ import report
+from change_reader.__main__ import main, report
+from change_reader.compare import as_changes, compare, mark
 from change_reader.domain import load_domain
 from change_reader.grade import grade, rank_correlation
 from change_reader.rank import ranked, score
 from change_reader.read import read_changes
+from change_reader.show import as_html, as_text
 from change_reader.tag import members, shared_report, split
 
 SAMPLE = Path(__file__).parents[1] / "sample_data"
@@ -17,6 +22,72 @@ SHOP = {
     "subjects": {"North store": [], "South store": ["online shoppers"]},
     "shared": {"Loyalty card": 40}, "easy_to_miss": {"min_reach": 10, "min_list_length": 3},
 }
+
+
+class Comparing(unittest.TestCase):
+    def pair(self, name, old, new, key=None):
+        with tempfile.TemporaryDirectory() as d:
+            for side, text in (("a", old), ("b", new)):
+                (Path(d) / side).mkdir()
+                (Path(d) / side / name).write_bytes(text if isinstance(text, bytes) else text.encode())
+            return compare(Path(d) / "a", Path(d) / "b", key)[0]
+
+    def facts(self, result):
+        return {(d.kind, d.where, d.old, d.new) for d in result.diffs}
+
+    def test_sample_folders(self):
+        r = {x.name: x for x in compare(SAMPLE / "before", SAMPLE / "after")}
+        self.assertEqual({n: x.status for n, x in r.items()}, {
+            "contact.txt": "same", "flyer.txt": "removed", "spring_flyer.txt": "added", "opening_hours.txt": "renamed",
+            "prices.csv": "changed", "returns.txt": "changed", "settings.json": "changed"})
+        self.assertIn(("changed", "Desk lamp: price", "24.00", "26.40"), self.facts(r["prices.csv"]))
+        self.assertEqual(len(r["prices.csv"].diffs), 9)
+
+    def test_row_order_and_number_format_are_not_changes(self):
+        self.assertEqual(self.pair("t.csv", "id,n\nx,10\ny,2\n", "id,n\ny,2.0\nx,10.0\n").diffs, [])
+
+    def test_codes_are_not_numbers(self):
+        self.assertEqual(self.facts(self.pair("t.csv", "id,zip\nx,007\n", "id,zip\nx,7\n")), {("changed", "x: zip", "007", "7")})
+
+    def test_table_without_a_key_goes_line_by_line(self):
+        r = self.pair("t.csv", "a,b\n1,2\n1,2\n", "a,b\n1,2\n1,2\n1,3\n")
+        self.assertIn("line by line", r.note)
+        self.assertEqual(self.facts(r), {("added", "line 4", "", "1,3")})
+
+    def test_json_lists_match_by_name(self):
+        r = self.pair("t.json", '{"s":[{"id":1,"v":2},{"id":2,"v":3}]}', '{"s":[{"id":2,"v":3},{"id":1,"v":5}]}')
+        self.assertEqual(self.facts(r), {("changed", "s[1].v", "2", "5")})
+
+    def test_broken_json_is_still_compared(self):
+        self.assertIn("not valid JSON", self.pair("t.json", "{oops", "{oops now").note)
+
+    def test_moved_line_is_not_a_change(self):
+        self.assertEqual(self.pair("t.txt", "one\ntwo\nthree\n", "three\none\ntwo\n").diffs, [])
+
+    def test_words_are_marked(self):
+        self.assertEqual([p for p in mark("within 30 days", "within 14 days") if p[1] != "same"], [("30 ", "old"), ("14 ", "new")])
+
+    def test_percent_needs_one_number_and_the_same_unit(self):
+        r = self.pair("t.csv", "id,a,b,c\nx,26s,9:00,5kg\n", "id,a,b,c\nx,13s,8:00,5lb\n")
+        self.assertEqual({d.where: d.percent for d in r.diffs}, {"x: a": -50, "x: b": None, "x: c": None})
+
+    def test_binary_files(self):
+        self.assertIn("not text", self.pair("t.bin", b"\0a", b"\0bc").note)
+
+    def test_page_escapes_what_it_shows(self):
+        page = as_html([self.pair("t.txt", "a b c <b>x</b>", "a b c <script>x</script>")])
+        self.assertNotIn("<script>", page)
+
+    def test_comparison_feeds_the_impact_steps(self):
+        lines = as_changes(compare(SAMPLE / "before", SAMPLE / "after"))
+        changes, unread = read_changes("\n".join(lines), SHOP)
+        self.assertEqual((len(changes), unread), (5, []))
+
+    def test_commands(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            main(["compare", str(SAMPLE / "before"), str(SAMPLE / "after")])
+        self.assertIn("6 added, 3 removed, 9 changed", out.getvalue())
 
 
 class Reading(unittest.TestCase):

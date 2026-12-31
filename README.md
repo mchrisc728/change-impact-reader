@@ -1,17 +1,48 @@
 # Change impact reader
 
-A quick way to analyze reported changes. Give it a list of what changed and it does four things:
+Compares two sets of files and highlights what is different: what was added, what was removed and what changed, with the biggest moves first.
 
-1. **Reads** each change and works out whether it helps or hurts.
-2. **Tags** who or what it affects, including the helpful changes that are easy to miss in a long list.
-3. **Ranks** the likely impact on each subject.
-4. **Grades** its own calls once the real outcomes are in.
+Give it two files or two folders, before and after:
 
-The fourth step is the point. A fast read is only useful if you know how often it is right.
+```
+python -m change_reader compare sample_data/before sample_data/after --html report.html
+```
 
-I tested it on video game patches. They make good test data because each patch is a dated list of changes, and thousands of matches show what happened next. The goal is to read other reported changes the same way, such as news. **It has only been tested on game patches, not on news.**
+```
+prices.csv: changed (rows matched by item)
+  + Standing desk  price 310.00, stock 5, supplier Fenwright, on sale no
+  - Coat rack  price 30.00, stock 8, supplier Tamsin
+  ~ Floor lamp: stock  12 -> 30  (+150%)
+  ~ Floor lamp: price  60.00 -> 48.00  (-20%)
 
-## What the test showed
+returns.txt: changed
+  ~ line 4  You can return any item within [-30-] {+14+} days.
+```
+
+`--html` writes the same thing as a page, with old values in red and new ones in green.
+
+## How it compares
+
+| File | How it is matched |
+|---|---|
+| Tables (`.csv`, `.tsv`) | Row by row, using the column that names each row. It finds that column for you, or you set it with `--key`. |
+| `.json` | Value by value. Lists of named things are matched by `id`, `name` or `key`. |
+| Anything else that is text | Line by line, with the changed words marked |
+| Not text | Only whether it changed, and its size |
+
+Things that look like changes but aren't are left out: rows or lines in a new order, `10` written as `10.0`, and a file that was only renamed. If it can't match a table by row, it says so and compares line by line.
+
+**Testing.** Tables of known values from before and after two real game patches, 326 values each, were built and compared. It found every change and nothing extra: 151 of 151 and 113 of 113. That checks the comparison. It doesn't check whether the tables were right to begin with. The patch data isn't in this repo.
+
+## The second step: who does it help or hurt?
+
+A list of differences doesn't say what matters. So there is a second command that takes a list of changes, works out who each one helps or hurts, ranks the likely impact, and grades its own calls once the real outcomes are in.
+
+`compare --changes changes.txt` writes the number changes in the format this step reads.
+
+I tested it on video game patches. They make good test data because each patch is a dated list of changes, and thousands of matches show what happened next. **It has not been tested on news or anything else.**
+
+### What the test showed
 
 I ran it on two real balance patches for the game Deadlock, from October and November 2026, across 44 characters.
 
@@ -33,17 +64,17 @@ python demo.py
 python -m unittest
 ```
 
-The demo reads two patches for an invented game. All the sample data is made up, and it was built so that harmful changes matter more than helpful ones. It shows how the tool works. It does not show that the tool is right.
+The demo compares two folders from an invented shop, then reads two patches for an invented game. All the sample data is made up. The game data was built so that harmful changes matter more than helpful ones, so it shows how the tool works, not that it is right.
 
-To run one list on its own:
+To run the second step on one list:
 
 ```
-python -m change_reader sample_data/spring_changes.txt --domain sample_data/domain.json --outcomes sample_data/spring_outcomes.csv
+python -m change_reader impact sample_data/spring_changes.txt --domain sample_data/domain.json --outcomes sample_data/spring_outcomes.csv
 ```
 
 ## Use it on something else
 
-Nothing in the code is about games. Everything specific sits in one domain file:
+The comparison needs no setup. For the second step, everything specific sits in one domain file:
 
 | Setting | What it holds |
 |---|---|
@@ -56,6 +87,12 @@ Nothing in the code is about games. Everything specific sits in one domain file:
 Changes go in a text file, one per line, as `Target: what changed OLD -> NEW`. Outcomes are a CSV with `subject`, `before` and `after`. The tests include a small list of shop changes to check that the code works outside games.
 
 ## Limits
+
+- **A file that was renamed and edited shows as one removed and one added.** Only an exact copy counts as renamed.
+- **Word and Excel files count as not text.** Save them as `.txt` or `.csv` first.
+- **Two articles on the same subject won't line up.** It finds edits to the same content, not differences in meaning.
+
+For the second step:
 
 - **It reads lists, not articles.** A news story would first have to be turned into change lines. That step is not built.
 - **It counts changes and does not weigh them.** A big change and a small one score the same.
