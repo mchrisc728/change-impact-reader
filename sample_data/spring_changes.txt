@@ -1,0 +1,36 @@
+# Made-up spring patch notes for a made-up game
+Hollis: move speed 7 -> 6.3
+Hollis: skill damage 80 -> 64
+Yarrow: health 600 -> 480
+Sable: skill damage 80 -> 88
+Wick: skill damage 80 -> 88
+Brisk: skill damage 80 -> 64
+Brisk: skill cooldown 20 -> 24
+Alder: skill damage 80 -> 72
+Alder: skill cooldown 20 -> 24
+Alder: move speed 7 -> 5.6
+Jasper: skill damage 80 -> 96
+Jasper: move speed 7 -> 7.7
+Jasper: health 600 -> 720
+Isolde: health 600 -> 540
+Ember: skill damage 80 -> 72
+Ember: move speed 7 -> 5.6
+Ember: skill cooldown 20 -> 22
+Lumen: move speed 7 -> 7.7
+Kestrel: health 600 -> 660
+Fennick: move speed 7 -> 8.4
+Fennick: skill damage 80 -> 96
+Fennick: skill cooldown 20 -> 18
+Rook: skill cooldown 20 -> 16
+Rook: health 600 -> 660
+Rook: skill damage 80 -> 96
+Umber: skill damage 80 -> 72
+Cobble: skill cooldown 20 -> 16
+Cobble: move speed 7 -> 8.4
+Quick Draught: health 80 -> 96
+Focus Stone: attack speed 20 -> 24
+Thorn Cloak: health 80 -> 72
+Tide Lens: attack speed 20 -> 18
+Heavy Maul: weapon damage 15 -> 12
+Ember Ring: health 80 -> 96
+Long Bow: spell power 10 -> 11

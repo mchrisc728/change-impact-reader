@@ -1,0 +1,130 @@
+{
+  "about": "Made-up game, for the sample only.",
+  "lower_is_better": [
+    "cooldown"
+  ],
+  "lower_is_better_except": [
+    "cooldown reduction"
+  ],
+  "group_rules": [
+    {
+      "words": [
+        "attack speed"
+      ],
+      "group": "fast attackers"
+    },
+    {
+      "words": [
+        "weapon damage"
+      ],
+      "group": "heavy hitters"
+    },
+    {
+      "words": [
+        "spell",
+        "skill"
+      ],
+      "group": "casters"
+    }
+  ],
+  "default_group": "everyone",
+  "subjects": {
+    "Alder": [
+      "casters",
+      "fast attackers"
+    ],
+    "Brisk": [
+      "casters"
+    ],
+    "Cobble": [
+      "fast attackers",
+      "heavy hitters"
+    ],
+    "Dapple": [
+      "casters",
+      "fast attackers"
+    ],
+    "Ember": [
+      "heavy hitters"
+    ],
+    "Fennick": [
+      "fast attackers"
+    ],
+    "Gable": [
+      "heavy hitters"
+    ],
+    "Hollis": [
+      "casters"
+    ],
+    "Isolde": [
+      "heavy hitters"
+    ],
+    "Jasper": [
+      "fast attackers"
+    ],
+    "Kestrel": [
+      "casters"
+    ],
+    "Lumen": [
+      "casters",
+      "heavy hitters"
+    ],
+    "Marrow": [
+      "fast attackers"
+    ],
+    "Nettle": [
+      "casters",
+      "heavy hitters"
+    ],
+    "Orla": [
+      "fast attackers"
+    ],
+    "Pike": [
+      "casters"
+    ],
+    "Quill": [
+      "fast attackers"
+    ],
+    "Rook": [
+      "fast attackers"
+    ],
+    "Sable": [
+      "fast attackers"
+    ],
+    "Tamsin": [
+      "casters"
+    ],
+    "Umber": [
+      "heavy hitters"
+    ],
+    "Vesper": [
+      "fast attackers",
+      "heavy hitters"
+    ],
+    "Wick": [
+      "casters",
+      "fast attackers"
+    ],
+    "Yarrow": [
+      "casters"
+    ]
+  },
+  "shared": {
+    "Oak Charm": 31,
+    "Swift Gloves": 27,
+    "Ember Ring": 24,
+    "Iron Vest": 22,
+    "Focus Stone": 18,
+    "Long Bow": 14,
+    "Quick Draught": 12,
+    "Storm Rod": 9,
+    "Glass Edge": 6,
+    "Heavy Maul": 5,
+    "Tide Lens": 4,
+    "Thorn Cloak": 3
+  },
+  "easy_to_miss": {
+    "min_reach": 10,
+    "min_list_length": 20
+  }
+}

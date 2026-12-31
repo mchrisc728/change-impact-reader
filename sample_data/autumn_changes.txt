@@ -1,0 +1,34 @@
+# Made-up autumn patch notes for a made-up game
+Kestrel: health 600 -> 480
+Kestrel: skill damage 80 -> 72
+Kestrel: skill cooldown 20 -> 22
+Umber: skill cooldown 20 -> 24
+Rook: skill cooldown 20 -> 16
+Rook: skill damage 80 -> 96
+Rook: move speed 7 -> 7.7
+Ember: move speed 7 -> 7.7
+Vesper: move speed 7 -> 6.3
+Vesper: health 600 -> 540
+Dapple: move speed 7 -> 5.6
+Dapple: skill damage 80 -> 64
+Isolde: move speed 7 -> 6.3
+Isolde: skill damage 80 -> 72
+Isolde: skill cooldown 20 -> 24
+Brisk: move speed 7 -> 7.7
+Brisk: health 600 -> 720
+Gable: health 600 -> 540
+Fennick: skill cooldown 20 -> 24
+Pike: skill cooldown 20 -> 22
+Sable: skill cooldown 20 -> 24
+Tamsin: move speed 7 -> 8.4
+Tamsin: skill damage 80 -> 88
+Lumen: skill damage 80 -> 72
+Wick: skill damage 80 -> 72
+Wick: skill cooldown 20 -> 24
+Quick Draught: cooldown 30 -> 24
+Oak Charm: weapon damage 15 -> 18
+Ember Ring: weapon damage 15 -> 18
+Glass Edge: cooldown 30 -> 33
+Storm Rod: health 80 -> 72
+Thorn Cloak: cooldown 30 -> 33
+Swift Gloves: spell power 10 -> 12
